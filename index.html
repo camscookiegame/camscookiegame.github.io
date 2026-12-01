@@ -32,6 +32,31 @@
       position: relative;
     }
 
+    /* Redirect Button */
+    .home-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: #4a3326;
+      color: #ffcf87;
+      border: 2px solid #d28e46;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .home-btn:hover {
+      background-color: #634433;
+      transform: translateY(-1px);
+    }
+
+    .home-btn:active {
+      transform: translateY(1px);
+    }
+
     .stats {
       text-align: center;
       margin-bottom: 30px;
@@ -186,6 +211,8 @@
 
   <!-- Left Side -->
   <div class="cookie-section" id="cookie-area">
+    <button class="home-btn" id="home-btn">← Back to Books4Cam</button>
+
     <div class="stats">
       <h1 id="cookie-count">0 cookies</h1>
       <p id="cps-count">per second: 0</p>
@@ -231,6 +258,13 @@
     const cookieAreaEl = document.getElementById('cookie-area');
     const storeListEl = document.getElementById('store-list');
     const resetBtn = document.getElementById('reset-btn');
+    const homeBtn = document.getElementById('home-btn');
+
+    // Redirect back to Books4Cam (saves progress first)
+    homeBtn.addEventListener('click', () => {
+      saveGame();
+      window.location.href = 'https://books4cam.github.io/';
+    });
 
     // Calculate current cost (scales by 1.15x per purchase)
     function getCost(upgrade) {
@@ -338,7 +372,7 @@
       if (confirm('Are you sure you want to wipe your save?')) {
         localStorage.removeItem('cookieClickerSave');
         cookies = 0;
-        upgrades.forEach(u => u.count = 0);
+        upgrades.forEach(upgrade => upgrade.count = 0);
         buildStore();
         updateDisplay();
       }
